@@ -55,4 +55,17 @@ The response will give us the authentication token needed. Since it has a short 
       "auth_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjEzODY4OTkxMzEsImlzcyI6ImppcmE6MTU0ODk1OTUiLCJxc2giOiI4MDYzZmY0Y2ExZTQxZGY3YmM5MGM4YWI2ZDBmNjIwN2Q0OTFjZjZkYWQ3YzY2ZWE3OTdiNDYxNGI3MTkyMmU5IiwiaWF0IjoxMzg2ODk4OTUxfQ.uKqU9dTB6gKwG6jQCuXYAiMNdfNRw98Hw_IWuA5MaMo",
     }
 
+### Authorization header 
 
+Now that we have an _auth token_ we have to add it to the header of any future API call to manage our SIMs and endpoints. 
+
+Headers
+
+    {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer auth_token"
+    }
+
+## SIM Management
+
+After the first step is finished, there is a vast array of APIs to control the status of your SIMs and endpoints, as well as retrieve usage statistics (e.g. data and SMS) and device location.
