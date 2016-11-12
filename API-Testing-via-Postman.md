@@ -1,5 +1,3 @@
-# API Integration
-
 Integrating EMnify RESTful API allows the scalability of your solution, integrating the EMcore features into your system making it more flexible and adding an automation level for your IoT deployment.
 
 Characteristics:
