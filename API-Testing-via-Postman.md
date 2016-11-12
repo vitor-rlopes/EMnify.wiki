@@ -18,7 +18,9 @@ Our suggestion goes to [Postman](https://www.getpostman.com/), an intuitive and 
 
 ## Authentication Process
 
-To access the management features of your devices via API you are required to authenticate your session, as you have to do on our [EUI](https://cdn.emnify.net/eui) with user credentials. However, for API communication you need to create an _Application Token_ to retrieve an _Authorization token_ that will be used in every subsequent APIs.
+To access the management features of your devices via API you are required to authenticate your session, as you have to do on our [EUI](https://cdn.emnify.net/eui) with user credentials. The API authentication is also possible via user credentials but it is recommended to be done with an _Application Token_ created in the EUI.
+
+Both options allow us to retrieve an _Authorization token_ that will be used in every subsequent APIs.
 
 ### Application Token
 
@@ -26,7 +28,33 @@ In your EUI account go to the section _Tokens, IPs and VPN Setup_ displayed in t
 
 ### Authentication API
 
+Now we are ready to jump into Postman, roll up our sleeves and get some APIs running. First step? We need to retrieve the _Authentication Token_ through the Authentication API.
 
+    POST https://cdn.emnify.net/api/v1/authenticate
 
+Headers
+
+    "Content-Type: application/json"
+
+Body
+
+a) User credentials
+
+    {
+      "username": "user@domain.com",
+      "password": "2fd4e1c67a2d28fced849ee1bb76e7391b93eb12"
+    }
+
+b) Application token
+
+    {
+      "application_token": "8Y8knYSkeyYV23kd86qb1Vwt6PJGPYetg"
+    }
+
+The response will give us the authorization token needed. Since it has a short validation period, this step has to be repeated once the token expires.
+
+    {
+      "auth_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjEzODY4OTkxMzEsImlzcyI6ImppcmE6MTU0ODk1OTUiLCJxc2giOiI4MDYzZmY0Y2ExZTQxZGY3YmM5MGM4YWI2ZDBmNjIwN2Q0OTFjZjZkYWQ3YzY2ZWE3OTdiNDYxNGI3MTkyMmU5IiwiaWF0IjoxMzg2ODk4OTUxfQ.uKqU9dTB6gKwG6jQCuXYAiMNdfNRw98Hw_IWuA5MaMo",
+    }
 
 
