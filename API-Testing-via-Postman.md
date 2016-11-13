@@ -22,7 +22,17 @@ Both options allow us to retrieve an _Authentication token_ that will be used in
 
 ### Application Token
 
-In your EUI account go to the section _Tokens, IPs and VPN Setup_ displayed in the top right corner with a **Link** icon. The green button _Create Application Token_ will allow you to name the referred token and you should store the given key in a safe place for future use. You won't be able to view this token in the EUI anymore. 
+In your EUI account go to the section _Tokens, IPs and VPN Setup_ displayed in the top right corner with a **Link** icon. 
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/vitor-rlopes/EMnify/master/app_token.png?raw=true"/>
+</p>
+
+The green button _Create Application Token_ will allow you to name the referred token and you should store the given key in a safe place for future use. You won't be able to view this token in the EUI anymore. 
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/vitor-rlopes/EMnify/master/app_token3.PNG?raw=true"/>
+</p>
 
 ### Authentication API
 
@@ -33,6 +43,10 @@ Now we are ready to jump into Postman, roll up our sleeves and get some APIs run
 Headers
 
     "Content-Type: application/json"
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/vitor-rlopes/EMnify/master/postman_auth_header.PNG?raw=true"/>
+</p>
 
 Body
 
@@ -49,11 +63,19 @@ b) Application token
       "application_token": "8Y8knYSkeyYV23kd86qb1Vwt6PJGPYetg"
     }
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/vitor-rlopes/EMnify/master/postman_auth_body.PNG?raw=true"/>
+</p>
+
 The response will give us the authentication token needed. Since it has a short validation period, this step has to be repeated once the token expires.
 
     {
       "auth_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjEzODY4OTkxMzEsImlzcyI6ImppcmE6MTU0ODk1OTUiLCJxc2giOiI4MDYzZmY0Y2ExZTQxZGY3YmM5MGM4YWI2ZDBmNjIwN2Q0OTFjZjZkYWQ3YzY2ZWE3OTdiNDYxNGI3MTkyMmU5IiwiaWF0IjoxMzg2ODk4OTUxfQ.uKqU9dTB6gKwG6jQCuXYAiMNdfNRw98Hw_IWuA5MaMo",
     }
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/vitor-rlopes/EMnify/master/postman_auth_response.PNG?raw=true"/>
+</p>
 
 ### Authorization header 
 
@@ -65,6 +87,12 @@ Headers
       "Content-Type": "application/json",
       "Authorization": "Bearer auth_token"
     }
+
+Example below for the API to collect list of endpoints on your organisation:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/vitor-rlopes/EMnify/master/postman_auth_endpoints.PNG?raw=true"/>
+</p>
 
 ## SIM Management
 
