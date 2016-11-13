@@ -96,4 +96,16 @@ Example below for the API to collect list of endpoints on your organisation:
 
 ## SIM Management
 
-After the first step is finished, there is a vast array of APIs to control the status of your SIMs and endpoints, as well as retrieve usage statistics (e.g. data and SMS) and device location.
+After the first step, there is a vast array of APIs to control the status of your SIMs and endpoints, as well as to retrieve usage statistics (e.g. data and SMS) and device location.
+
+It is necessary to activate your SIMs after these were added to your repository with the registration process in the EUI. This can be done using the API below:
+
+    PATCH https://cdn.emnify.net/api/v1/sim/{sim_id}
+
+To verify the status of your entire SIM collection or just a specific SIM, respectively:
+
+    GET https://cdn.emnify.net/api/v1/sim?
+
+    GET https://cdn.emnify.net/api/v1/sim/{sim_id}
+
+These actions can be forced on demand, whenever your system receives a triggered alert. E.g., a device is taken for decommissioning and the SIM should be suspended. Another situation, SIMs can be activated or suspended according to the deployment status of your end-clients. 
