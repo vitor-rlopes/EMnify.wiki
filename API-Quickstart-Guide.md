@@ -54,13 +54,13 @@ a) User credentials
 
     {
       "username": "user@domain.com",
-      "password": "2fd4e1c67a2d28fced849ee1bb76e7391b93eb12"
+      "password": "password_here"
     }
 
 b) Application token
 
     {
-      "application_token": "8Y8knYSkeyYV23kd86qb1Vwt6PJGPYetg"
+      "application_token": "app_token_here"
     }
 
 <p align="center">
@@ -70,7 +70,7 @@ b) Application token
 The response will give us the authentication token needed. Since it has a short validation period, this step has to be repeated once the token expires.
 
     {
-      "auth_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjEzODY4OTkxMzEsImlzcyI6ImppcmE6MTU0ODk1OTUiLCJxc2giOiI4MDYzZmY0Y2ExZTQxZGY3YmM5MGM4YWI2ZDBmNjIwN2Q0OTFjZjZkYWQ3YzY2ZWE3OTdiNDYxNGI3MTkyMmU5IiwiaWF0IjoxMzg2ODk4OTUxfQ.uKqU9dTB6gKwG6jQCuXYAiMNdfNRw98Hw_IWuA5MaMo",
+      "auth_token": "auth_token_retrieved",
     }
 
 <p align="center">
